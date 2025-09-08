@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Light/Dark tokens */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Map tokens -> Tailwind theme vars */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* ใช้ฟอนต์จาก next/font ผ่านตัวแปร */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* เพิ่มโทนพื้นฐานที่ใช้บ่อย (เลือกปรับได้) */
+  --color-muted: #f3f4f6;
+  --color-card: #ffffff;
+  --color-border: #e5e7eb;
+  --color-ring: #3b82f6;
+}
+
+/* Base tweaks */
+@layer base {
+  /* ใช้ Tailwind utilities แทนกำหนดตรงใน body */
+  html, body, #__next {
+    height: 100%;
+  }
+
+  /* รูปภาพไม่ล้น container */
+  img, video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* โฟกัสดูง่ายขึ้น */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  /* สีเส้นขอบเริ่มต้น */
+  *, ::before, ::after {
+    border-color: var(--color-border);
+  }
+}
